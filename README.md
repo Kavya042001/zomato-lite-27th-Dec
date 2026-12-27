@@ -6,6 +6,8 @@ Two screens, two API endpoints, two database tables — and one rule underneath 
 
 > **Store facts, compute answers.** Reviews are facts. The average rating, review count, latest review, and relative time labels are computed fresh on every request. There is no `average_rating` column and no `latest_review` column.
 
+**Live:** [zomato-lite-two-gamma.vercel.app/restaurant/1](https://zomato-lite-two-gamma.vercel.app/restaurant/1) · **Code:** [github.com/Kavya042001/zomato-lite-27th-Dec](https://github.com/Kavya042001/zomato-lite-27th-Dec)
+
 ## Stack
 
 - Next.js 15 (App Router, TypeScript) and React 19
