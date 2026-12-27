@@ -8,12 +8,13 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Zomato Lite",
-  description: "Write a review and read what people say about Ludhiana Burrito.",
+  title: "Ludhiana Burrito · Sector 32 | Zomato Lite",
+  description:
+    "Golden burritos, loaded wraps and honest reviews. See what foodies say about Ludhiana Burrito in Sector 32 and share your own rating.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f3ed",
+  themeColor: "#e23744",
 };
 
 export default function RootLayout({
@@ -23,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} font-sans antialiased`}>
+      <body className={`${geistSans.variable} min-h-screen font-sans antialiased`}>
         {children}
       </body>
     </html>

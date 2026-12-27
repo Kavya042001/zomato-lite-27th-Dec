@@ -1,16 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f6f3ed;
-  --color-ink: #1f1b16;
-  --color-muted: #766d62;
-  --color-line: #e4ddd2;
-  --color-accent: #b4552d;
-  --color-accent-soft: #fbf1e8;
+  --color-paper: #fff9f5;
+  --color-ink: #1f1a17;
+  --color-muted: #75695f;
+  --color-line: #f0e3d9;
+  --color-brand: #e23744;
+  --color-brand-dark: #b81f2d;
+  --color-brand-soft: #fff0f1;
+  --color-amber: #ffb100;
+  --color-star-empty: #eadfd6;
+  --color-leaf: #24963e;
+  --color-cream: #fff3e6;
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 :root {
@@ -19,15 +32,38 @@
 
 html {
   background-color: var(--color-paper);
+  scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--color-paper);
+  background-image:
+    radial-gradient(
+      1100px 520px at 92% -6%,
+      rgba(255, 186, 150, 0.34),
+      transparent 62%
+    ),
+    radial-gradient(
+      900px 460px at -8% 4%,
+      rgba(255, 224, 140, 0.3),
+      transparent 58%
+    ),
+    radial-gradient(
+      760px 520px at 55% 108%,
+      rgba(255, 196, 208, 0.26),
+      transparent 65%
+    );
   color: var(--color-ink);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 ::selection {
-  background-color: #ecd6c5;
+  background-color: #ffd0d5;
   color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

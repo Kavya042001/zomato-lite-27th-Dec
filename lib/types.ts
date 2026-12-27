@@ -3,6 +3,7 @@ export type Review = {
   rating: number;
   comment: string;
   createdAt: string;
+  timeAgo: string;
 };
 
 export type RestaurantPageData = {

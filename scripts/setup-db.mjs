@@ -37,10 +37,22 @@ const [restaurant] = await sql.query(
   ["Ludhiana Burrito", "Indian", "Sector 32"],
 );
 
+// The dates span days, weeks, months and a year so every relative-time label
+// ("2 days ago", "a week ago", "a month ago", "a year ago") is visible on the page.
 const seedReviews = [
   { rating: 5, comment: "Paneer burrito is unreal", daysAgo: 8 },
   { rating: 4, comment: "Good, but slow service", daysAgo: 6 },
   { rating: 4, comment: "Solid. Would repeat.", daysAgo: 2 },
+  {
+    rating: 4,
+    comment: "Tried the new menu last month. Really good.",
+    daysAgo: 35,
+  },
+  {
+    rating: 5,
+    comment: "Came back after a year. Still the best burrito in Sector 32.",
+    daysAgo: 400,
+  },
 ];
 
 for (const review of seedReviews) {

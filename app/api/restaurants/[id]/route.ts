@@ -1,7 +1,14 @@
 import { getSql } from "@/lib/db";
+import { formatTimeAgo } from "@/lib/time-ago";
 import type { Review } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+
+type ReviewRow = Omit<Review, "timeAgo">;
+
+function withTimeAgo(row: ReviewRow): Review {
+  return { ...row, timeAgo: formatTimeAgo(row.createdAt) };
+}
 
 type RestaurantRow = {
   id: number;
@@ -74,15 +81,16 @@ export async function GET(
        ORDER BY created_at DESC, id DESC
        LIMIT 1`,
       [restaurantId],
-    )) as Review[];
+    )) as ReviewRow[];
 
-    const latestReview = latestRows[0] ?? null;
+    const latestReviewRow = latestRows[0] ?? null;
+    const latestReview = latestReviewRow ? withTimeAgo(latestReviewRow) : null;
 
     // The latest review is shown separately, so the list contains every other review.
     let reviews: Review[] = [];
 
-    if (latestReview !== null) {
-      reviews = (await sql.query(
+    if (latestReviewRow !== null) {
+      const otherRows = (await sql.query(
         `SELECT
            id,
            rating,
@@ -91,8 +99,10 @@ export async function GET(
          FROM reviews
          WHERE restaurant_id = $1 AND id <> $2
          ORDER BY created_at DESC, id DESC`,
-        [restaurantId, latestReview.id],
-      )) as Review[];
+        [restaurantId, latestReviewRow.id],
+      )) as ReviewRow[];
+
+      reviews = otherRows.map(withTimeAgo);
     }
 
     return Response.json({

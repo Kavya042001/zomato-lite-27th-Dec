@@ -17,13 +17,15 @@ export function Stars({
     <span
       role="img"
       aria-label={`${rating} out of 5 stars`}
-      className={`inline-flex items-center gap-0.5 text-accent ${className}`}
+      className={`inline-flex items-center gap-0.5 ${className}`}
     >
       {STARS.map((star) => (
         <StarIcon
           key={star}
           filled={star <= rating}
-          className={starClassName}
+          className={`${
+            star <= rating ? "text-amber" : "text-star-empty"
+          } ${starClassName}`}
         />
       ))}
     </span>
